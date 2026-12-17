@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aegis Insurance Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'sans-serif'] },
+          colors: {
+            ink: '#132238',
+            teal: '#0F766E',
+            coral: '#F59E72',
+            sand: '#F4F1EA'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#E9EEF0] font-sans text-ink">
+  <main class="mx-auto flex min-h-screen max-w-[1500px] lg:p-4">
+    <section class="relative hidden w-[31%] min-w-[320px] flex-col overflow-hidden bg-ink text-white lg:flex lg:rounded-l-[28px]">
+      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 20%, #5eead4 0, transparent 24%), radial-gradient(circle at 85% 75%, #f59e72 0, transparent 20%);"></div>
+      <header class="relative z-10 flex items-center gap-3 px-8 pt-8">
+        <div class="grid h-11 w-11 place-items-center rounded-lg bg-teal">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3 4.5 6v5c0 5 3.2 8.2 7.5 10 4.3-1.8 7.5-5 7.5-10V6L12 3Z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-lg font-extrabold tracking-wide">AEGIS</p>
+          <p class="text-xs text-slate-300">Insurance Advisory</p>
+        </div>
+      </header>
+
+      <div class="relative z-10 flex flex-1 flex-col justify-center px-8 pb-20">
+        <p class="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-teal-200">Policy guidance</p>
+        <h1 class="max-w-md text-4xl font-extrabold leading-tight xl:text-5xl">Clarity for every coverage decision.</h1>
+        <p class="mt-6 max-w-sm text-sm leading-7 text-slate-300">Explore fundamentals, benefits, exclusions, and claim processes from our India insurance knowledge base.</p>
+
+        <div class="mt-10 space-y-3">
+          <button class="suggestion w-full border border-white/10 bg-white/5 px-4 py-3 text-left text-sm text-slate-100 transition hover:border-teal-300/60 hover:bg-white/10" data-question="What is the difference between term life and health insurance?">
+            Compare insurance types
+          </button>
+          <button class="suggestion w-full border border-white/10 bg-white/5 px-4 py-3 text-left text-sm text-slate-100 transition hover:border-teal-300/60 hover:bg-white/10" data-question="What documents are required for a health insurance claim?">
+            Understand claim documents
+          </button>
+          <button class="suggestion w-full border border-white/10 bg-white/5 px-4 py-3 text-left text-sm text-slate-100 transition hover:border-teal-300/60 hover:bg-white/10" data-question="What does comprehensive private car insurance cover?">
+            Review motor coverage
+          </button>
+        </div>
+      </div>
+
+      <footer class="relative z-10 px-8 pb-8 text-xs text-slate-400">General education only · Not policy advice</footer>
+    </section>
+
+    <section class="flex min-h-screen flex-1 flex-col bg-white lg:min-h-[calc(100vh-32px)] lg:rounded-r-[28px]">
+      <header class="flex h-20 items-center justify-between border-b border-slate-200 px-5 sm:px-8">
+        <div class="flex items-center gap-3 lg:hidden">
+          <div class="grid h-9 w-9 place-items-center rounded-lg bg-teal text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4.5 6v5c0 5 3.2 8.2 7.5 10 4.3-1.8 7.5-5 7.5-10V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <span class="font-extrabold">AEGIS</span>
+        </div>
+        <div class="hidden lg:block">
+          <p class="text-sm font-bold">Insurance Assistant</p>
+          <p class="mt-1 flex items-center gap-2 text-xs text-slate-500"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Knowledge base online</p>
+        </div>
+        <button id="clearChat" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-600 transition hover:border-teal hover:text-teal">New chat</button>
+      </header>
+
+      <div id="messages" class="flex-1 overflow-y-auto px-5 py-6 sm:px-8 lg:px-12" aria-live="polite">
+        <div id="welcome" class="mx-auto max-w-2xl pt-8 text-center sm:pt-16">
+          <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-teal/10 text-teal">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5c0 5 3.2 8.2 7.5 10 4.3-1.8 7.5-5 7.5-10V6L12 3Z"/><path d="M8.5 12h7M12 8.5v7"/></svg>
+          </div>
+          <h2 class="mt-5 text-2xl font-extrabold sm:text-3xl">How can I help with insurance?</h2>
+          <p class="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-500">Ask about policy concepts, coverage, waiting periods, exclusions, renewals, or claim processes.</p>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <button class="suggestion border border-slate-200 px-4 py-4 text-left text-sm font-bold transition hover:border-teal hover:bg-teal/5" data-question="What is a deductible in health insurance?">Explain a deductible</button>
+            <button class="suggestion border border-slate-200 px-4 py-4 text-left text-sm font-bold transition hover:border-teal hover:bg-teal/5" data-question="What is mandatory motor insurance in India?">Motor insurance basics</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200 px-5 py-4 sm:px-8 lg:px-12">
+        <form id="chatForm" class="mx-auto flex max-w-3xl items-end gap-3">
+          <label for="message" class="sr-only">Insurance question</label>
+          <textarea id="message" rows="1" maxlength="1000" class="max-h-32 min-h-14 flex-1 resize-none rounded-lg border border-slate-300 px-4 py-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal focus:ring-2 focus:ring-teal/10" placeholder="Ask an insurance question..."></textarea>
+          <button id="sendButton" type="submit" class="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-coral text-ink transition hover:bg-[#e98c57] disabled:cursor-not-allowed disabled:opacity-50" aria-label="Send message">
+            <svg class="h-5 w-5 rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </form>
+        <p class="mx-auto mt-2 max-w-3xl text-center text-[11px] text-slate-400">Answers are based on the supplied insurance reference PDFs.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const messages = document.getElementById('messages');
+    let conversationId = localStorage.getItem('aegis_conversation_id') || '';
+    const form = document.getElementById('chatForm');
+    const input = document.getElementById('message');
+    const sendButton = document.getElementById('sendButton');
+
+    function escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value;
+      return div.innerHTML;
+    }
+
+    function addUserMessage(text) {
+      document.getElementById('welcome')?.remove();
+      messages.insertAdjacentHTML('beforeend', `
+        <div class="mb-5 flex justify-end">
+          <div class="max-w-[82%] rounded-lg rounded-br-none bg-teal px-4 py-3 text-sm leading-6 text-white">${escapeHtml(text)}</div>
+        </div>`);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addBotMessage(answer, sources = []) {
+      const sourceHtml = sources.length ? `
+        <div class="mt-4 border-t border-slate-100 pt-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Sources</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            ${sources.map(item => `<span class="rounded border border-slate-200 bg-white px-2 py-1 text-xs text-slate-500">${escapeHtml(item.source)}${item.page ? ` · Page ${item.page}` : ''}</span>`).join('')}
+          </div>
+        </div>` : '';
+
+      messages.insertAdjacentHTML('beforeend', `
+        <div class="mb-6 flex items-start gap-3">
+          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4.5 6v5c0 5 3.2 8.2 7.5 10 4.3-1.8 7.5-5 7.5-10V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="max-w-[82%] rounded-lg rounded-tl-none bg-sand px-4 py-3 text-sm leading-6 text-slate-700">
+            ${escapeHtml(answer).replace(/\n/g, '<br>')}${sourceHtml}
+          </div>
+        </div>`);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addLoading() {
+      messages.insertAdjacentHTML('beforeend', `
+        <div id="loading" class="mb-6 flex items-start gap-3">
+          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-white">A</div>
+          <div class="flex h-10 items-center gap-1.5 rounded-lg rounded-tl-none bg-sand px-4">
+            <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-teal"></span>
+            <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-teal [animation-delay:150ms]"></span>
+            <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-teal [animation-delay:300ms]"></span>
+          </div>
+        </div>`);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function sendMessage(text) {
+      const message = text.trim();
+      if (!message) return;
+
+      addUserMessage(message);
+      input.value = '';
+      sendButton.disabled = true;
+      addLoading();
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({message, conversation_id: conversationId})
+        });
+        const data = await response.json();
+        document.getElementById('loading')?.remove();
+        if (!response.ok) throw new Error(data.error || 'Request failed');
+        if (data.conversation_id) {
+          conversationId = data.conversation_id;
+          localStorage.setItem('aegis_conversation_id', conversationId);
+        }
+        addBotMessage(data.answer, data.sources);
+      } catch (error) {
+        document.getElementById('loading')?.remove();
+        addBotMessage(`I could not complete that request. ${error.message}`);
+      } finally {
+        sendButton.disabled = false;
+        input.focus();
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      sendMessage(input.value);
+    });
+
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage(input.value);
+      }
+    });
+
+    input.addEventListener('input', () => {
+      input.style.height = 'auto';
+      input.style.height = `${Math.min(input.scrollHeight, 128)}px`;
+    });
+
+    document.querySelectorAll('.suggestion').forEach(button => {
+      button.addEventListener('click', () => sendMessage(button.dataset.question));
+    });
+
+    document.getElementById('clearChat').addEventListener('click', async () => {
+      if (conversationId) {
+        await fetch('/api/chat/clear', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({conversation_id: conversationId})
+        });
+      }
+      localStorage.removeItem('aegis_conversation_id');
+      location.reload();
+    });
+
+    async function restoreConversation() {
+      if (!conversationId) return;
+
+      try {
+        const response = await fetch(`/api/history/${encodeURIComponent(conversationId)}`);
+        const data = await response.json();
+        if (data.turns && data.turns.length) {
+          document.getElementById('welcome')?.remove();
+          data.turns.forEach(turn => {
+            addUserMessage(turn.question);
+            addBotMessage(turn.answer, turn.sources || []);
+          });
+        }
+      } catch (error) {
+        console.warn('Could not restore conversation history', error);
+      }
+    }
+
+    restoreConversation();
+  </script>
+</body>
+</html>
